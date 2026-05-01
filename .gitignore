@@ -21,5 +21,5 @@ data/extracted/
 .DS_Store
 .ipynb_checkpoints/
 
-# Build artifacts not intended for git
-results/logs/*.log
+# Runtime caches
+
