@@ -1,0 +1,44 @@
+seed: 42
+
+data:
+  raw_dir: data
+  extracted_dir: data/extracted
+  group_info: datasetinfo.txt
+  base_url: "https://bci.med.tsinghua.edu.cn/upload/yijun/"
+  subjects: 35
+
+features:
+  fs: 250
+  welch_nperseg: 1500
+  band_lo: 7.0
+  band_hi: 30.0
+
+preprocess:
+  pca_variance: 0.95
+  test_size: 0.2
+  calibration_size: 0.2
+  target_class: 0
+
+models:
+  random_forest:
+    n_estimators: 300
+    max_depth: 10
+    min_samples_split: 10
+    class_weight: balanced
+  xgboost:
+    n_estimators: 200
+    max_depth: 3
+    learning_rate: 0.1
+
+abstention:
+  thresholds: [0.50, 0.60, 0.70, 0.80, 0.90]
+  sweep_start: 0.50
+  sweep_stop: 0.991
+  sweep_step: 0.01
+  demo_tau: 0.80
+
+paths:
+  checkpoints: results/checkpoints
+  metrics: results/metrics
+  plots: results/plots
+  logs: results/logs
